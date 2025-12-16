@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
+import logo from '../assets/logo.png';
 
 const Agendamento = () => {
   const [servicos, setServicos] = useState([]);
@@ -91,21 +92,15 @@ const Agendamento = () => {
   };
 
   return (
-    <div className="container">
-      <div className="left-section">
-        <div className="form-header">
-          <span className="agendamento-label">agendamento</span>
-          <div className="header-content">
-            <div className="barber-pole">
-              <div className="pole-red"></div>
-              <div className="pole-white"></div>
-              <div className="pole-blue"></div>
-            </div>
-            <span className="header-title">Didi Cabeleireiro</span>
-          </div>
-        </div>
+    <>
+      <header className="fixed-header">
+        <img src={logo} alt="Didi Cabeleireiro" className="header-logo" />
+        <span className="header-title">Didi Cabeleireiro</span>
+      </header>
 
-        <div className="main-card">
+      <div className="container">
+        <div className="left-section">
+          <div className="main-card">
           <h2>Agende seu horário</h2>
           <p className="subtitle">Preencha o formulário para garantir seu horário</p>
 
@@ -198,10 +193,10 @@ const Agendamento = () => {
           <p className="footer-note">
             O pagamento será realizado no salão após o serviço
           </p>
+          </div>
         </div>
-      </div>
 
-      {mostrarListaServicos && (
+        {mostrarListaServicos && (
         <div className="right-section" ref={servicosRef}>
           <div className="servicos-card">
             <div className="servicos-header">
@@ -230,8 +225,9 @@ const Agendamento = () => {
             </div>
           </div>
         </div>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   );
 };
 
